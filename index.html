@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Ambient Soundscape Mixer — создай спокойный звуковой фон прямо в браузере."
+    />
+    <meta name="theme-color" content="#0b0d13" />
+    <title>Ambient — звуковой микшер</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Ambient, на главную">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M4 18.5c3.1 0 3.1-5 6.2-5s3.1 9 6.2 9 3.1-13 6.2-13 3.1 9 5.4 9" />
+              <path d="M4 25.5c3.1 0 3.1-3.5 6.2-3.5" class="mark-soft" />
+            </svg>
+          </span>
+          <span class="brand-name">ambient<span>.</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> ЗВУК ВНУТРИ ТЕБЯ</div>
+      </header>
+
+      <main id="top">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="eyebrow"><span class="eyebrow-line"></span> ТВОЁ ПРОСТРАНСТВО ДЛЯ ФОКУСА</div>
+          <h1 id="page-title">Настройся<br /><span>на свой ритм.</span></h1>
+          <p class="intro-copy">
+            Смешай звуки природы и мягкие тона. Создай атмосферу, в которой легко остаться наедине со своими мыслями.
+          </p>
+          <button class="primary-button" id="audioToggle" type="button" aria-pressed="false">
+            <span class="button-icon" id="audioButtonIcon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M7 4.8v10.4L15 10 7 4.8Z" fill="currentColor" /></svg>
+            </span>
+            <span id="audioButtonLabel">Запустить микс</span>
+            <span class="button-shortcut" aria-hidden="true">↗</span>
+          </button>
+          <p class="audio-hint" id="audioHint">Нажми, чтобы включить звуки</p>
+        </section>
+
+        <section class="visualizer-panel glass-panel" aria-labelledby="visualizer-heading">
+          <div class="panel-heading visualizer-heading">
+            <div>
+              <div class="section-kicker">ЗВУКОВОЙ ЛАНДШАФТ</div>
+              <h2 id="visualizer-heading">Сейчас звучит</h2>
+            </div>
+            <div class="signal-status" id="signalStatus">
+              <span class="signal-dot"></span><span id="signalLabel">ОЖИДАНИЕ</span>
+            </div>
+          </div>
+          <div class="wave-wrap">
+            <canvas id="visualizer" aria-label="Анимированная визуализация звуковой волны"></canvas>
+            <div class="wave-axis" aria-hidden="true"><span>00:00</span><span>LIVE</span><span>∞</span></div>
+          </div>
+          <div class="visualizer-footer">
+            <span><span class="legend-dot legend-cyan"></span> Амплитуда микса</span>
+            <span class="headphone-note">Лучше всего в наушниках</span>
+          </div>
+        </section>
+
+        <section class="mixer-section" aria-labelledby="mixer-heading">
+          <div class="section-title-row">
+            <div>
+              <div class="section-kicker">СОБЕРИ СВОЮ АТМОСФЕРУ</div>
+              <h2 id="mixer-heading">Звуковой микшер</h2>
+            </div>
+            <span class="channel-count">04 КАНАЛА</span>
+          </div>
+
+          <div class="channel-grid">
+            <article class="channel-card glass-panel" data-channel-card="rain">
+              <div class="channel-topline">
+                <span class="channel-icon icon-rain" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M9 19.5a6.5 6.5 0 0 1 .7-13 8 8 0 0 1 15 3.5 5 5 0 0 1-.2 10H9Z"/><path d="m11 23-1 3m7-3-1 3m7-3-1 3"/></svg>
+                </span>
+                <button class="channel-more" type="button" aria-label="Канал дождя">•••</button>
+              </div>
+              <div class="channel-title-row"><div><h3>Дождь</h3><p>Белый шум · мягкий ливень</p></div><span class="channel-frequency">NOISE 01</span></div>
+              <div class="volume-row">
+                <label class="visually-hidden" for="volume-rain">Громкость дождя</label>
+                <input id="volume-rain" class="volume-slider" data-channel="rain" type="range" min="0" max="100" value="38" style="--range-fill: 38%" />
+                <output class="volume-value" for="volume-rain">38%</output>
+              </div>
+              <div class="channel-controls">
+                <button class="state-button mute-button" data-action="mute" data-channel="rain" type="button" aria-pressed="false">Mute</button>
+                <button class="state-button solo-button" data-action="solo" data-channel="rain" type="button" aria-pressed="false">Solo</button>
+              </div>
+            </article>
+
+            <article class="channel-card glass-panel" data-channel-card="wind">
+              <div class="channel-topline">
+                <span class="channel-icon icon-wind" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M5 11h15.5a3.5 3.5 0 1 0-3.3-4.7M4 16h21a3 3 0 1 1-2.8 4.1M7 21h8.5a3.5 3.5 0 1 1-3.3 4.7"/></svg>
+                </span>
+                <button class="channel-more" type="button" aria-label="Канал ветра">•••</button>
+              </div>
+              <div class="channel-title-row"><div><h3>Ветер</h3><p>Розовый шум · лесной бриз</p></div><span class="channel-frequency">NOISE 02</span></div>
+              <div class="volume-row">
+                <label class="visually-hidden" for="volume-wind">Громкость ветра</label>
+                <input id="volume-wind" class="volume-slider" data-channel="wind" type="range" min="0" max="100" value="18" style="--range-fill: 18%" />
+                <output class="volume-value" for="volume-wind">18%</output>
+              </div>
+              <div class="channel-controls">
+                <button class="state-button mute-button" data-action="mute" data-channel="wind" type="button" aria-pressed="false">Mute</button>
+                <button class="state-button solo-button" data-action="solo" data-channel="wind" type="button" aria-pressed="false">Solo</button>
+              </div>
+            </article>
+
+            <article class="channel-card glass-panel" data-channel-card="thunder">
+              <div class="channel-topline">
+                <span class="channel-icon icon-thunder" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M9 19.5a6.5 6.5 0 0 1 .7-13 8 8 0 0 1 15 3.5 5 5 0 0 1-.2 10H9Z"/><path d="m17 15-4 6h4l-1 5 5-7h-4l1-4Z"/></svg>
+                </span>
+                <button class="channel-more" type="button" aria-label="Канал низкого гула">•••</button>
+              </div>
+              <div class="channel-title-row"><div><h3>Гул</h3><p>Низкие частоты · костёр и гром</p></div><span class="channel-frequency">DRONE 03</span></div>
+              <div class="volume-row">
+                <label class="visually-hidden" for="volume-thunder">Громкость гула</label>
+                <input id="volume-thunder" class="volume-slider" data-channel="thunder" type="range" min="0" max="100" value="22" style="--range-fill: 22%" />
+                <output class="volume-value" for="volume-thunder">22%</output>
+              </div>
+              <div class="channel-controls">
+                <button class="state-button mute-button" data-action="mute" data-channel="thunder" type="button" aria-pressed="false">Mute</button>
+                <button class="state-button solo-button" data-action="solo" data-channel="thunder" type="button" aria-pressed="false">Solo</button>
+              </div>
+            </article>
+
+            <article class="channel-card glass-panel" data-channel-card="tones">
+              <div class="channel-topline">
+                <span class="channel-icon icon-tones" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M5 16h4l3-7 5 14 4-11 3 4h3"/><circle cx="16" cy="16" r="12" class="tone-ring"/></svg>
+                </span>
+                <button class="channel-more" type="button" aria-label="Канал бинауральных тонов">•••</button>
+              </div>
+              <div class="channel-title-row"><div><h3>Тоны</h3><p>Бинауральный ритм · 4 Гц</p></div><span class="channel-frequency">TONE 04</span></div>
+              <div class="volume-row">
+                <label class="visually-hidden" for="volume-tones">Громкость бинауральных тонов</label>
+                <input id="volume-tones" class="volume-slider" data-channel="tones" type="range" min="0" max="100" value="6" style="--range-fill: 6%" />
+                <output class="volume-value" for="volume-tones">06%</output>
+              </div>
+              <div class="channel-controls">
+                <button class="state-button mute-button" data-action="mute" data-channel="tones" type="button" aria-pressed="false">Mute</button>
+                <button class="state-button solo-button" data-action="solo" data-channel="tones" type="button" aria-pressed="false">Solo</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tools-grid" aria-label="Таймер и пресеты">
+          <article class="timer-panel glass-panel" aria-labelledby="timer-heading">
+            <div class="panel-heading">
+              <div><div class="section-kicker">РАБОТАЙ В СВОЁМ ТЕМПЕ</div><h2 id="timer-heading">Таймер фокуса</h2></div>
+              <span class="timer-mode mode-work" id="timerMode">ФОКУС</span>
+            </div>
+            <div class="timer-body">
+              <div class="timer-clock" id="timerDisplay" role="timer" aria-live="off">25:00</div>
+              <div class="timer-progress" aria-hidden="true"><span id="timerProgress"></span></div>
+              <div class="timer-caption" id="timerCaption">Время для глубокой работы</div>
+            </div>
+            <div class="timer-actions">
+              <button class="primary-button timer-start" id="timerToggle" type="button"><span id="timerToggleLabel">Начать фокус</span></button>
+              <button class="icon-button" id="timerReset" type="button" aria-label="Сбросить таймер">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.3 8A6 6 0 1 1 4 11m.3-7v4h4"/></svg>
+              </button>
+            </div>
+            <p class="timer-footnote">25 мин фокус · 5 мин отдых · звук мягко затихнет</p>
+          </article>
+
+          <article class="presets-panel glass-panel" aria-labelledby="presets-heading">
+            <div class="panel-heading">
+              <div><div class="section-kicker">БЫСТРЫЙ СТАРТ</div><h2 id="presets-heading">Твои миксы</h2></div>
+              <span class="preset-sparkle" aria-hidden="true">✳</span>
+            </div>
+            <label class="visually-hidden" for="presetSelect">Выбрать пресет микса</label>
+            <div class="select-wrap">
+              <select id="presetSelect" class="preset-select" aria-label="Выбрать сохранённый микс">
+                <option value="storm">Гроза в лесу</option>
+                <option value="focus">Глубокий фокус</option>
+                <option value="rain">Тихий дождь</option>
+              </select>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+            </div>
+            <p class="preset-description" id="presetDescription">Мягкий дождь, дальний гром и спокойный фон.</p>
+            <form class="save-preset-form" id="presetForm">
+              <label class="visually-hidden" for="presetName">Название нового пресета</label>
+              <input id="presetName" type="text" maxlength="32" placeholder="Назови свой микс" autocomplete="off" />
+              <button class="save-button" type="submit" aria-label="Сохранить текущий микс">Сохранить <span aria-hidden="true">＋</span></button>
+            </form>
+            <p class="preset-feedback" id="presetFeedback" aria-live="polite"></p>
+          </article>
+        </section>
+
+        <footer class="footer">
+          <span>Создано для тихих моментов.</span>
+          <span class="footer-right"><span class="footer-wave">〰</span> Звуки генерируются в браузере</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
